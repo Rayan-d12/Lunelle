@@ -1,0 +1,309 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Lunelle Color Palette - Sophisticated Wellness Elegance */
+  /* Primary pink accent for CTAs and key metrics */
+  --lunelle-pink: #F4A8C7;
+  /* Secondary blue accent for supporting elements */
+  --lunelle-blue: #A8C8F4;
+  /* Lavender bridge color for special moments */
+  --lunelle-lavender: #C8A8F4;
+  /* Primary background - blush white */
+  --lunelle-bg-primary: #F9EEF5;
+  /* Secondary background - white with faint pink tint */
+  --lunelle-bg-secondary: #FFF5FB;
+  /* Text primary - deep plum */
+  --lunelle-text-primary: #2D2235;
+  /* Text secondary - muted mauve */
+  --lunelle-text-secondary: #9B849E;
+  
+  /* Tailwind theme overrides */
+  --primary: #F4A8C7;
+  --primary-foreground: #2D2235;
+  --sidebar-primary: #F4A8C7;
+  --sidebar-primary-foreground: #2D2235;
+  --chart-1: #F4A8C7;
+  --chart-2: #A8C8F4;
+  --chart-3: #C8A8F4;
+  --chart-4: #F4A8C7;
+  --chart-5: #A8C8F4;
+  --radius: 1rem;
+  
+  /* Light theme - Lunelle's sophisticated wellness palette */
+  --background: #F9EEF5;
+  --foreground: #2D2235;
+  --card: #FFFFFF;
+  --card-foreground: #2D2235;
+  --popover: #FFFFFF;
+  --popover-foreground: #2D2235;
+  --secondary: #FFF5FB;
+  --secondary-foreground: #2D2235;
+  --muted: #F0E6ED;
+  --muted-foreground: #9B849E;
+  --accent: #F4A8C7;
+  --accent-foreground: #FFFFFF;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #E8D5E5;
+  --input: #FFFFFF;
+  --ring: #F4A8C7;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #2D2235;
+  --sidebar-accent: #F4A8C7;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #E8D5E5;
+  --sidebar-ring: #F4A8C7;
+}
+
+.dark {
+  --primary: #F4A8C7;
+  --primary-foreground: #2D2235;
+  --sidebar-primary: #F4A8C7;
+  --sidebar-primary-foreground: #2D2235;
+  --background: #1a1420;
+  --foreground: #E8D5E5;
+  --card: #2D2235;
+  --card-foreground: #E8D5E5;
+  --popover: #2D2235;
+  --popover-foreground: #E8D5E5;
+  --secondary: #3D3245;
+  --secondary-foreground: #E8D5E5;
+  --muted: #4D4255;
+  --muted-foreground: #B8A8B8;
+  --accent: #F4A8C7;
+  --accent-foreground: #2D2235;
+  --destructive: #F87171;
+  --destructive-foreground: #1a1420;
+  --border: #4D4255;
+  --input: #3D3245;
+  --ring: #F4A8C7;
+  --chart-1: #F4A8C7;
+  --chart-2: #A8C8F4;
+  --chart-3: #C8A8F4;
+  --chart-4: #F4A8C7;
+  --chart-5: #A8C8F4;
+  --sidebar: #2D2235;
+  --sidebar-foreground: #E8D5E5;
+  --sidebar-accent: #F4A8C7;
+  --sidebar-accent-foreground: #2D2235;
+  --sidebar-border: #4D4255;
+  --sidebar-ring: #F4A8C7;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "DM Sans", sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  
+  /* Typography System */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 400;
+    letter-spacing: 0.4px;
+  }
+  
+  h1 {
+    @apply text-5xl;
+    font-weight: 500;
+  }
+  
+  h2 {
+    @apply text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl;
+  }
+  
+  h4 {
+    @apply text-xl;
+  }
+  
+  body, p, span, div {
+    font-family: "DM Sans", sans-serif;
+    letter-spacing: 0.3px;
+  }
+  
+  .italic-quote {
+    font-family: "Playfair Display", serif;
+    font-style: italic;
+    font-weight: 400;
+  }
+}
+
+@layer components {
+  /**
+   * Lunelle Design System - Sophisticated Wellness Elegance
+   * 
+   * Core Design Principles:
+   * - Premium, refined aesthetic with strategic color use
+   * - Balanced asymmetry with intentional visual hierarchy
+   * - Subtle depth through carefully crafted shadows and layering
+   * - Restraint in color—using the palette strategically for maximum impact
+   * 
+   * Color Strategy:
+   * - Pink (#F4A8C7): Primary CTAs and key metrics—signals importance
+   * - Blue (#A8C8F4): Secondary information and supporting elements
+   * - Lavender (#C8A8F4): Special highlights or transitions
+   * - Blush white (#F9EEF5): Premium canvas
+   * 
+   * Typography:
+   * - Cormorant Garamond (400-500): Headings—elegant and timeless
+   * - DM Sans (400-500): Body—modern and refined
+   * - Playfair Display Italic (300): Quotes—sophisticated and understated
+   */
+  
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+  
+  /* Glassmorphism card style - Lunelle signature */
+  .glass-card {
+    @apply rounded-3xl backdrop-blur-md;
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(244, 168, 199, 0.25);
+    box-shadow: 0 8px 32px rgba(200, 150, 200, 0.12);
+    transition: all 300ms ease-out;
+  }
+  
+  .glass-card:hover {
+    @apply shadow-lg;
+    transform: translateY(-2px);
+  }
+  
+  /* Gradient text for emphasis */
+  .gradient-text {
+    background: linear-gradient(135deg, #F4A8C7 0%, #A8C8F4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Soft glow effect for focus states */
+  .glow-pink {
+    box-shadow: 0 0 20px rgba(244, 168, 199, 0.3);
+  }
+  
+  .glow-blue {
+    box-shadow: 0 0 20px rgba(168, 200, 244, 0.3);
+  }
+  
+  /* Subtle animations */
+  @keyframes fade-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+  
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+  
+  .animate-fade-slide-up {
+    animation: fade-slide-up 600ms ease-out forwards;
+  }
+  
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+}
